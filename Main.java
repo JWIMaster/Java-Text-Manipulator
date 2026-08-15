@@ -17,12 +17,19 @@ public class TerminalColors {
     public static final String ANSI_YELLOW = "\u001B[33m";
     public static final String ANSI_BLUE = "\u001B[34m";
     public static final String ANSI_PURPLE = "\u001B[35m";
+    public static final String ANSI_CYAN = "\u001B[36m";
 }
 
 void main() {
-    while (true) {
-        File storageFile = new File("YourText.txt");
+    File storageFile = new File("YourText.txt");
+    
+    try {
+        storageFile.createNewFile();
+    } catch (IOException e) {
+        IO.println("Could not create file: " + e.getMessage());
+    }
 
+    while (true) {
         IO.println(TerminalColors.ANSI_GREEN + "Welcome to J_W_I_'s General Purpose Text File Manipulator. Please choose an option below." + TerminalColors.ANSI_RESET);
 
         String chosenOptionStr = IO.readln(TerminalColors.ANSI_BLUE + "ReadAll, WriteLine, ReadLastLine, WipeFile, EndProgram: " + TerminalColors.ANSI_RESET);
@@ -32,7 +39,7 @@ void main() {
         switch (chosenAction) {
             case WriteLine -> {
                 IO.println(TerminalColors.ANSI_YELLOW + "The last line you wrote was: " + TerminalColors.ANSI_RESET + readLastLine(storageFile));
-                String input = IO.readln(TerminalColors.ANSI_PURPLE + "Please input the string you want to add: " + TerminalColors.ANSI_RESET);
+                String input = IO.readln(TerminalColors.ANSI_CYAN + "Please input the string you want to add: " + TerminalColors.ANSI_RESET);
                 writeLine(storageFile, input);
 
                 IO.println(TerminalColors.ANSI_PURPLE + "Press enter to continue... " + TerminalColors.ANSI_RESET);
