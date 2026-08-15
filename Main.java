@@ -22,7 +22,7 @@ public class TerminalColors {
 
 void main() {
     File storageFile = new File("YourText.txt");
-    
+
     try {
         storageFile.createNewFile();
     } catch (IOException e) {
@@ -30,6 +30,7 @@ void main() {
     }
 
     while (true) {
+        clearScreen();
         IO.println(TerminalColors.ANSI_GREEN + "Welcome to J_W_I_'s General Purpose Text File Manipulator. Please choose an option below." + TerminalColors.ANSI_RESET);
 
         String chosenOptionStr = IO.readln(TerminalColors.ANSI_BLUE + "ReadAll, WriteLine, ReadLastLine, WipeFile, EndProgram: " + TerminalColors.ANSI_RESET);
@@ -73,7 +74,7 @@ void main() {
                 IO.readln();
             }
             case EndProgram -> {
-                IO.println("Thank you for using my program! See you next time.");
+                IO.println(TerminalColors.ANSI_RED + "Thank you for using my program! See you next time." + TerminalColors.ANSI_RESET);
                 return;
             }
         }
@@ -140,4 +141,9 @@ boolean convertStringToBool(String str) {
         case "false", "no" -> false;
         default -> throw new IllegalStateException("Invalid input");
     };
+}
+
+void clearScreen() {
+    IO.print("\033[H\033[2J");
+    System.out.flush();;
 }
