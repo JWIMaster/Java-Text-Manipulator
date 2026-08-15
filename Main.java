@@ -3,7 +3,6 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.Scanner;
 
 enum StringAction {
     ReadAll, WriteLine, ReadLastLine, WipeFile, EndProgram
@@ -21,8 +20,7 @@ public class TerminalColors {
 }
 
 void main() {
-    boolean endProgram = false;
-    while (endProgram == false) {
+    while (true) {
         File storageFile = new File("YourText.txt");
 
         IO.println(TerminalColors.ANSI_GREEN + "Welcome to J_W_I_'s General Purpose Text File Manipulator. Please choose an option below." + TerminalColors.ANSI_RESET);
@@ -69,7 +67,6 @@ void main() {
             }
             case EndProgram -> {
                 IO.println("Thank you for using my program! See you next time.");
-                endProgram = true;
                 return;
             }
         }
