@@ -20,6 +20,17 @@ public class TerminalColors {
     public static final String ANSI_CYAN = "\u001B[36m";
 }
 
+public class TC extends TerminalColors {
+    public static final String RED = TerminalColors.ANSI_RED;
+    public static final String GREEN = TerminalColors.ANSI_GREEN;
+    public static final String BLUE = TerminalColors.ANSI_BLUE;
+    public static final String YELLOW = TerminalColors.ANSI_YELLOW;
+    public static final String CYAN = TerminalColors.ANSI_CYAN;
+    public static final String PURPLE = TerminalColors.ANSI_PURPLE;
+
+    public static final String RESET = TerminalColors.ANSI_RESET;
+}
+
 void main() {
     File storageFile = new File("YourText.txt");
 
@@ -31,50 +42,50 @@ void main() {
 
     while (true) {
         clearScreen();
-        IO.println(TerminalColors.ANSI_GREEN + "Welcome to J_W_I_'s General Purpose Text File Manipulator. Please choose an option below." + TerminalColors.ANSI_RESET);
+        IO.println(TC.GREEN + "Welcome to J_W_I_'s General Purpose Text File Manipulator. Please choose an option below." + TC.RESET);
 
-        String chosenOptionStr = IO.readln(TerminalColors.ANSI_BLUE + "ReadAll, WriteLine, ReadLastLine, WipeFile, EndProgram: " + TerminalColors.ANSI_RESET);
+        String chosenOptionStr = IO.readln(TC.BLUE + "ReadAll, WriteLine, ReadLastLine, WipeFile, EndProgram: " + TC.RESET);
 
         StringAction chosenAction = StringAction.valueOf(chosenOptionStr);
 
         switch (chosenAction) {
             case WriteLine -> {
-                IO.println(TerminalColors.ANSI_YELLOW + "The last line you wrote was: " + TerminalColors.ANSI_RESET + readLastLine(storageFile));
-                String input = IO.readln(TerminalColors.ANSI_CYAN + "Please input the string you want to add: " + TerminalColors.ANSI_RESET);
+                IO.println(TC.YELLOW + "The last line you wrote was: " + TC.RESET + readLastLine(storageFile));
+                String input = IO.readln(TC.CYAN + "Please input the string you want to add: " + TC.RESET);
                 writeLine(storageFile, input);
 
-                IO.println(TerminalColors.ANSI_PURPLE + "Press enter to continue... " + TerminalColors.ANSI_RESET);
+                IO.println(TC.PURPLE + "Press enter to continue... " + TC.RESET);
 
                 IO.readln();
             }
             case ReadAll -> {
                 String[] allLines = readAllLines(storageFile);
-                IO.println(TerminalColors.ANSI_YELLOW + "Lines found are: " + TerminalColors.ANSI_RESET);
+                IO.println(TC.YELLOW + "Lines found are: " + TC.YELLOW);
                 for (String line : allLines) {
                     IO.println(line);
                 }
 
-                IO.println(TerminalColors.ANSI_PURPLE + "Press enter to continue... " + TerminalColors.ANSI_RESET);
+                IO.println(TC.PURPLE + "Press enter to continue... " + TC.RESET);
 
                 IO.readln();
             }
             case WipeFile -> {
                 wipeFile(storageFile);
-                IO.println(TerminalColors.ANSI_RED + "File wiped." + TerminalColors.ANSI_RESET);
+                IO.println(TC.RED + "File wiped." + TC.RESET);
 
-                IO.println(TerminalColors.ANSI_PURPLE + "Press enter to continue... " + TerminalColors.ANSI_RESET);
+                IO.println(TC.PURPLE + "Press enter to continue... " + TC.RESET);
 
                 IO.readln();
             }
             case ReadLastLine -> {
-                IO.println(TerminalColors.ANSI_YELLOW + "The last line you wrote was: " + TerminalColors.ANSI_RESET + readLastLine(storageFile));
+                IO.println(TC.YELLOW + "The last line you wrote was: " + TC.RESET + readLastLine(storageFile));
 
-                IO.println(TerminalColors.ANSI_PURPLE + "Press enter to continue... " + TerminalColors.ANSI_RESET);
+                IO.println(TC.PURPLE + "Press enter to continue... " + TC.RESET);
 
                 IO.readln();
             }
             case EndProgram -> {
-                IO.println(TerminalColors.ANSI_RED + "Thank you for using my program! See you next time." + TerminalColors.ANSI_RESET);
+                IO.println(TC.RED + "Thank you for using my program! See you next time." + TC.RESET);
                 return;
             }
         }
